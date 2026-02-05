@@ -1,0 +1,36 @@
+# ====================== In 1.95:  whizard.prc ================ 
+   alias uq = u:U
+   alias dq = d:D
+   alias cq = c:C
+   alias sq = s:S
+   alias bq = b:B
+#
+   alias electrons = e1:E1
+   alias mus = e2:E2
+   alias taus = e3:E3
+#
+   alias nu_es = n1:N1
+   alias nu_mus = n2:N2
+   alias nu_taus = n3:N3
+#
+   alias quark = u:d:s:c:b:U:D:S:C:B
+ 
+#
+   alias up_type_q = u:c:U:C
+   alias down_type_q = d:s:b:D:S:B
+   alias down_type_d_not_b = d:s:D:S
+   alias not_dq = s:b:S:B
+   alias not_sq = d:b:D:B
+#
+   alias lepton = e1:e2:e3:E1:E2:E3
+   alias light_lepton = e1:e2:E1:E2
+   alias not_electron = e2:e3:E2:E3
+#
+   alias neutrino = n1:n2:n3:N1:N2:N3   
+   alias not_nu_e = n2:n3:N2:N3
+
+!   added
+   alias fermion = quark:lepton:neutrino
+   alias vectorboson = A:Z:"W+":"W-":g
+
+

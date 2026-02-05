@@ -1,0 +1,61 @@
+model = SM_Higgs_CKM
+
+!!!!  The main process
+
+process AA_Hbb_ps_had = A, A => H
+
+
+!!!! The sqrt(s) center of mass energy
+
+sqrts = 126.97 GeV
+n_events = 500
+
+!!!
+  iterations =
+   1:25000 ,
+   10:25000 ,
+   1:25000
+  seed = 814995
+!!!
+
+$sample = "AA_Hbb_ps_had_nofilter_++"
+sample_format = hepmc
+?hadronization_active = true
+?ps_fsr_active = true
+?ps_taudec_active = true
+?keep_beams = true
+?keep_remnants = true
+$shower_method = "PYTHIA6"
+
+!!!!  Masses, widths, couplings
+ me = 0
+ mmu = 0
+ ms = 0
+ mc = 1.25
+ mb = 4.2
+ mH = 125.
+ wH = 4.03e0
+ alphas = 1.e-6
+!!!!
+
+
+!!!! Higgs branching ratios, currently H->bb set to 1.0, and the rest to 0!
+
+$ps_PYTHIA_PYGIVE = "MWID(25)=2; PMAS(25,2)=0.00403; BRAT(210)=0.; BRAT(211)=0.; BRAT(212)=0.0000; BRAT(213)=0.0000; BRAT(214)=1; BRAT(215)=0.; BRAT(216)=0.; BRAT(217)=0.; BRAT(218)=0.; BRAT(219)=0.00; BRAT(220)=0.0; BRAT(221)=0.; BRAT(222)=0.0; BRAT(223)=0.00; BRAT(224)=0.00; BRAT(225)=0.0; BRAT(226)=0.0"
+
+
+!!!! Interfacing with beam spectra
+
+beams = A, A  => beam_events
+$beam_events_file = /afs/cern.ch/user/u/uqureshi/public/AA_beam_spectra/v06980.all125.scale126.97.++.gg.out
+?beam_events_warn_eof = true
+beams_pol_density =  @(+1), @(+1)
+beams_pol_fraction = 100%, 100%
+?isr_recoil = false
+isr_alpha = 0.0072993
+isr_mass  = 0.000511
+
+?write_raw   = false
+?unweighted  = true
+
+simulate (AA_Hbb_ps_had)
